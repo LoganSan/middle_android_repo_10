@@ -3,6 +3,7 @@ package ru.yandex.buggyweatherapp
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -27,16 +28,10 @@ class MainActivity : ComponentActivity() {
     private val locationPermissionRequest = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
-        when {
-            permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true -> {
-
-            }
-            permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true -> {
-
-            }
-            else -> {
-
-            }
+        val hasFineLocation = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
+        val hasCoarseLocation = permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        if (!hasFineLocation && !hasCoarseLocation) {
+            Toast.makeText(this, "Location permission is not granted", Toast.LENGTH_SHORT)
         }
     }
 
@@ -79,7 +74,6 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun WeatherAppPreview() {
     BuggyWeatherAppTheme {
-
         Text("Weather App Preview")
     }
 }
