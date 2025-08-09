@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -18,6 +20,14 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val localProps = Properties().apply {
+        load(rootProject.file("local.properties").inputStream())
+    }
+    val apiKey = localProps.getProperty("API_KEY")
+    defaultConfig {
+        buildConfigField("String", "API_KEY", "\"$apiKey\"")
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -35,6 +45,7 @@ android {
         jvmTarget = "11"
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 }
