@@ -42,6 +42,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            BuggyWeatherAppTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    WeatherScreen(
+                        viewModel = weatherViewModel,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
 
         val hasFineLocation = ContextCompat.checkSelfPermission(
             this,
@@ -60,19 +71,6 @@ class MainActivity : ComponentActivity() {
                     Manifest.permission.ACCESS_COARSE_LOCATION
                 )
             )
-        }
-
-        enableEdgeToEdge()
-
-        setContent {
-            BuggyWeatherAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    WeatherScreen(
-                        viewModel = weatherViewModel,
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
         }
     }
 
