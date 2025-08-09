@@ -23,7 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import ru.yandex.buggyweatherapp.model.WeatherData
@@ -40,19 +38,10 @@ import ru.yandex.buggyweatherapp.viewmodel.WeatherViewModel
 
 @Composable
 fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    DisposableEffect(Unit) {
-        viewModel.initialize()
-        onDispose {
-
-        }
-    }
-
     val weatherData by viewModel.weatherData.observeAsState()
     val isLoading by viewModel.isLoading.observeAsState(false)
     val error by viewModel.error.observeAsState()
     val cityName by viewModel.cityName.observeAsState("")
-
     var searchText by remember { mutableStateOf("") }
 
     Column(
@@ -68,7 +57,6 @@ fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             trailingIcon = {
                 IconButton(onClick = {
-
                     viewModel.searchWeatherByCity(searchText)
                 }) {
                     Icon(Icons.Default.Search, contentDescription = "Search")
@@ -82,11 +70,9 @@ fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-
         if (isLoading && weatherData == null) {
             Text("Loading weather data...")
         }
-
 
         error?.let {
             Text(

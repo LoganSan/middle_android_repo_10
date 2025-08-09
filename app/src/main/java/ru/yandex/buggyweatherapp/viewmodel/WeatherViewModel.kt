@@ -22,7 +22,7 @@ class WeatherViewModel : ViewModel() {
     val error = MutableLiveData<String?>()
     val cityName = MutableLiveData<String?>()
 
-    fun initialize() {
+    init {
         fetchCurrentLocationWeather()
 
         viewModelScope.launch {
