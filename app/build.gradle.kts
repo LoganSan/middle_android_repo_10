@@ -25,7 +25,7 @@ android {
     }
     val apiKey = localProps.getProperty("API_KEY")
     defaultConfig {
-        buildConfigField("String", "API_KEY", apiKey)
+        buildConfigField("String", "API_KEY", "\"$apiKey\"")
     }
 
     buildTypes {
