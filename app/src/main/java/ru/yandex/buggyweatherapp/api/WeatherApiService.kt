@@ -27,12 +27,4 @@ interface WeatherApiService {
         @Query("appid") apiKey: String = BuildConfig.API_KEY,
         @Query("units") units: String = "metric"
     ): Call<JsonObject>
-
-    @GET("forecast")
-    fun getForecast(
-        @Query("lat") latitude: Double,
-        @Query("lon") longitude: Double,
-        @Query("appid") apiKey: String = BuildConfig.API_KEY,
-        @Query("units") units: String = "metric"
-    ): Call<JsonObject>
 }
