@@ -73,7 +73,7 @@ fun LocationSearchWithDirectApiCall() {
     
     
     val weatherRepository = WeatherRepository()
-    val locationRepository = LocationRepository(context)
+    val locationRepository = LocationRepository()
     
     OutlinedTextField(
         value = searchText,

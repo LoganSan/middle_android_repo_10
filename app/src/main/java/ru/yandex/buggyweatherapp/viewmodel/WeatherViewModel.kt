@@ -1,16 +1,13 @@
 package ru.yandex.buggyweatherapp.viewmodel
 
-import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import ru.yandex.buggyweatherapp.WeatherApplication
 import ru.yandex.buggyweatherapp.model.Location
 import ru.yandex.buggyweatherapp.model.WeatherData
 import ru.yandex.buggyweatherapp.repository.LocationRepository
@@ -22,12 +19,9 @@ import java.util.TimerTask
 class WeatherViewModel : ViewModel() {
     
     
-    private lateinit var activityContext: Context
-    
-    
     private val weatherRepository = WeatherRepository()
     private val locationRepository by lazy { 
-        LocationRepository(activityContext)
+        LocationRepository()
     }
     
     
@@ -44,11 +38,8 @@ class WeatherViewModel : ViewModel() {
     private var refreshTimer: Timer? = null
     
     
-    fun initialize(context: Context) {
-        this.activityContext = context
+    fun initialize() {
         fetchCurrentLocationWeather()
-        
-        
         startAutoRefresh()
     }
     
