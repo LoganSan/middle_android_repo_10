@@ -11,7 +11,7 @@ interface WeatherApiService {
     
     companion object {
         const val API_KEY = BuildConfig.WEATHER_API_KEY
-        const val BASE_URL = "http://api.openweathermap.org/data/2.5/"
+        const val BASE_URL = "https://api.openweathermap.org/data/2.5/"
     }
     
     
