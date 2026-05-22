@@ -18,17 +18,6 @@ import ru.yandex.buggyweatherapp.ui.components.WeatherCard
 import ru.yandex.buggyweatherapp.utils.UiState
 import ru.yandex.buggyweatherapp.viewmodel.WeatherViewModel
 
-/**
- * Главный экран приложения, отображающий данные о погоде.
- * 
- * Изменения:
- * 1. Использование hiltViewModel() для получения ViewModel через DI
- * 2. Использование StateFlow с collectAsState() вместо LiveData
- * 3. Разделение UI на отдельные компоненты для улучшения читаемости и поддержки
- * 4. Использование состояний UiState для управления отображением (Loading, Success, Error)
- * 5. Добавление отдельных состояний для различных типов данных
- * 6. Добавление компонентов для обработки загрузки и ошибок
- */
 
 /**
  * Composable-функция для отображения экрана погоды.
@@ -42,7 +31,6 @@ fun WeatherScreen(
     modifier: Modifier = Modifier,
     viewModel: WeatherViewModel = hiltViewModel()
 ) {
-    // Получаем состояния из ViewModel через StateFlow
     val weatherUiState by viewModel.weatherUiState.collectAsState()
     val cityName by viewModel.cityNameState.collectAsState()
     
